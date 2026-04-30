@@ -167,25 +167,20 @@ function exibirPorDecada(): void{
 
 // Teste
 exibirBiblioteca();
+marcarComoLido(2, 4);
 adicionarLivro("Declinio de um homem", "Osamu dazai", 1900, 400);
+
 exibirBiblioteca();
-removerLivro(5);
-exibirBiblioteca();
 
-console.log('Busca por "o":', buscarPorTitulo('o'));
-console.log('Livros de Tolkien:', listarPorAutor('J.R.R. Tolkien'));
-
-
-console.log(`Livros lidos: ${listarLidos()}`);
-console.log(`Livros pendentes: ${listarPendentes()}`);
-
+console.log('\nBusca por "homem"-\nIndice do livro:', buscarPorTitulo('homem'));
+console.log('Lidos:', listarLidos());
+console.log('Pendentes:', listarPendentes());
 
 console.log('\n=== ESTATISTICAS ===');
-console.log(`Total de livros: ${totalLivros()}`);
-console.log(`Livros lidos: ${totalLidos()} (${percentualLidos()}%)`);
-console.log(`Media das avaliacoes: ${mediaAvaliacoes()}`);
-console.log(`Livro melhor avaliado: ${livroMaiorAvaliacao()}`);
-console.log(`Total de paginas lidas: ${totalPaginasLidas()}`);
-
+console.log(`Total: ${totalLivros()}`);
+console.log(`Lidos: ${totalLidos()} (${percentualLidos()}%)`);
+console.log(`Média: ${mediaAvaliacoes()}`);
+console.log(`Melhor avaliado: ${livroMaiorAvaliacao()}`);
+console.log(`Páginas lidas: ${totalPaginasLidas()}`);
 
 exibirPorDecada();
