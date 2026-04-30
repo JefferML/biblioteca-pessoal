@@ -50,6 +50,7 @@ function removerLivro(indice: number): void{
 
 
 
+
 //Consulta e exibição
 
 // function exibir biblioteca - Exibe os livros e suas informações
@@ -61,9 +62,35 @@ function exibirBiblioteca(): void {
   });
 }
 
+// function buscar por Titulo - Permite buscar o indice de um livro pelo titulo
+function buscarPorTitulo(termo: string): number[]{
+    const resultado: number[] = [];
+    titulos.forEach((titulo,i) =>{
+        if(titulo.toLowerCase().includes(termo.toLowerCase())){
+            resultado.push(i);
+        };
+    });
+
+    return resultado;
+}
+
+//function listar por Autor -  permite lsitar os livros de um autor
+function listarPorAutor(autor: string): string[]{
+    return autores.map((a,i) => ({ autor: a, titulo: titulos[i]})).filter(item => item.autor.toLowerCase() === autor.toLowerCase()).map(item => item.titulo);
+}
+
+
+
+
+
+
+
 // Teste
 exibirBiblioteca();
 adicionarLivro("Declinio de um homem", "Osamu dazai", 1900, 400);
 exibirBiblioteca();
 removerLivro(5);
 exibirBiblioteca();
+
+console.log('Busca por "o":', buscarPorTitulo('o'));
+console.log('Livros de Tolkien:', listarPorAutor('J.R.R. Tolkien'));
