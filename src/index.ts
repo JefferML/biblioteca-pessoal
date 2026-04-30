@@ -111,6 +111,41 @@ function listarPendentes(): string[]{
 
 
 
+// Estatisticas
+
+// function total Livro - retorna o total de livros
+function totalLivros(): number{
+    return titulos.length;
+}
+
+// function total Lidos - retorna o total de livros lidos
+function totalLidos(): number{
+    return lido.filter(Boolean).length;
+}
+
+// function precentual Lidos- retorna o percentual de livros lidos
+function percentualLidos(): number{
+    return parseFloat(((totalLidos()/totalLivros())*100).toFixed(2));
+}
+
+//function media Avaliações - retorna a média das avaliações
+function mediaAvaliacoes(): number{
+    const soAvaliacoes = avaliacoes.filter((_,i) => lido[i]);
+    if (soAvaliacoes.length ===0) return 0;
+    const soma = soAvaliacoes.reduce((acc, val) => acc+val, 0);
+    return parseFloat((soma / soAvaliacoes.length).toFixed(2));
+}
+
+//function livro Maior Avaliação - retorna o livro com maior avaliação
+function livroMaiorAvaliacao(): string{
+    const indice = avaliacoes.reduce((iMax, val, i, arr) => val > arr[iMax]? i : iMax, 0);
+    return titulos[indice];    
+}
+
+//function total Pagians Lidas -  retorna o total de páginas lidas
+function totalPaginasLidas(): number{
+    return paginas.map((pag, i) => lido[i]? pag : 0).reduce((acc, pag) => acc+pag, 0);
+}
 
 
 
@@ -127,3 +162,11 @@ console.log('Livros de Tolkien:', listarPorAutor('J.R.R. Tolkien'));
 
 console.log(`Livros lidos: ${listarLidos()}`);
 console.log(`Livros pendentes: ${listarPendentes()}`);
+
+
+console.log('\n=== ESTATISTICAS ===');
+console.log(`Total de livros: ${totalLivros()}`);
+console.log(`Livros lidos: ${totalLidos()} (${percentualLidos()}%)`);
+console.log(`Media das avaliacoes: ${mediaAvaliacoes()}`);
+console.log(`Livro melhor avaliado: ${livroMaiorAvaliacao()}`);
+console.log(`Total de paginas lidas: ${totalPaginasLidas()}`);
