@@ -62,7 +62,7 @@ function exibirBiblioteca(): void {
   });
 }
 
-// function buscar por Titulo - Permite buscar o indice de um livro pelo titulo
+// function buscar por Titulo - Busca o indice de um livro pelo titulo
 function buscarPorTitulo(termo: string): number[]{
     const resultado: number[] = [];
     titulos.forEach((titulo,i) =>{
@@ -74,11 +74,40 @@ function buscarPorTitulo(termo: string): number[]{
     return resultado;
 }
 
-//function listar por Autor -  permite lsitar os livros de um autor
+//function listar por Autor -  Lista os livros de um autor
 function listarPorAutor(autor: string): string[]{
     return autores.map((a,i) => ({ autor: a, titulo: titulos[i]})).filter(item => item.autor.toLowerCase() === autor.toLowerCase()).map(item => item.titulo);
 }
 
+
+
+
+// Status de leitura
+
+//function marcar Como Lido - Marca um livro como lido e insere a avaliação
+function marcarComoLido(indice: number, avaliacao: number): void{
+    if(indice <0  || indice >= titulos.length){
+        console.log('Indice inválido');
+        return;
+    };
+    if(avaliacao <1 || avaliacao >5){
+        console.log('Avaliação deve ser entre 1 e 5');
+        return;
+    };
+    lido[indice] = true;
+    avaliacoes[indice] = avaliacao;
+    console.log(`"${titulos[indice]}" marcado como lido com nota ${avaliacao}.`);
+}
+
+// function listar Lidos - lista os livros lidos
+function listarLidos(): string[]{
+    return titulos.filter((_,i) => lido[i]);
+}
+
+// function listar Pendentes -  lista os livros lidos
+function listarPendentes(): string[]{
+    return titulos.filter((_,i) => !lido[i]);
+}
 
 
 
@@ -94,3 +123,7 @@ exibirBiblioteca();
 
 console.log('Busca por "o":', buscarPorTitulo('o'));
 console.log('Livros de Tolkien:', listarPorAutor('J.R.R. Tolkien'));
+
+
+console.log(`Livros lidos: ${listarLidos()}`);
+console.log(`Livros pendentes: ${listarPendentes()}`);
