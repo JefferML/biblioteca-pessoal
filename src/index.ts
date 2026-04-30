@@ -149,6 +149,22 @@ function totalPaginasLidas(): number{
 
 
 
+// Classificação
+
+// function exibir Por Decada -  Exibe os livros por década
+function exibirPorDecada(): void{
+    console.log('\n---POR DECADA---');
+    const decadas: number[] = anos.map(ano => Math.floor(ano/10) * 10);
+    const decadasUnicas = [...new Set(decadas)].sort((a,b) => a-b);
+
+    decadasUnicas.forEach(decada => {
+        const livrosDasDecadas = titulos.filter((_,i) => decadas[i] === decada);
+        console.log(`${decada}s: ${livrosDasDecadas.join(',')}`);
+
+    });
+}
+
+
 // Teste
 exibirBiblioteca();
 adicionarLivro("Declinio de um homem", "Osamu dazai", 1900, 400);
@@ -170,3 +186,6 @@ console.log(`Livros lidos: ${totalLidos()} (${percentualLidos()}%)`);
 console.log(`Media das avaliacoes: ${mediaAvaliacoes()}`);
 console.log(`Livro melhor avaliado: ${livroMaiorAvaliacao()}`);
 console.log(`Total de paginas lidas: ${totalPaginasLidas()}`);
+
+
+exibirPorDecada();
